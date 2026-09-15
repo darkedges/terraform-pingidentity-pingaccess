@@ -1,0 +1,15 @@
+# Set these values to match your PingAccess setup before applying.
+pingaccess_base_url              = "https://localhost:9000"
+pingaccess_insecure_skip_verify  = true
+backend_target_host               = "host.docker.internal"
+api_virtual_host                  = "api.example.test"
+web_virtual_host                  = "web.example.test"
+
+# Optional. Set this to the real PingAccess engine listener URL to print
+# sample end-to-end curl commands. The Admin API on port 9000 is not the
+# data-plane listener.
+# pingaccess_engine_origin = "https://localhost:3030"
+
+# Keep false for read-only planning. Set true only when you intend to apply
+# the demo objects to the PingAccess Admin API.
+enable_mutations = false

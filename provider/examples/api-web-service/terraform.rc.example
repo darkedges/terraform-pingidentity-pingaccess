@@ -1,0 +1,8 @@
+# Development-only Terraform CLI configuration for the checked-out provider.
+# Update the path if this repository is in another location.
+provider_installation {
+  dev_overrides {
+    "local/pingaccess" = "C:/development/pingaccessemulator/.terraform-dev"
+  }
+  direct {}
+}

@@ -1,0 +1,13 @@
+services:
+  pingaccess:
+    build: .
+    ports:
+      - "9000:9000"
+    environment:
+      PINGACCESS_EMULATOR_ADDR: ":9000"
+      PINGACCESS_EMULATOR_VERSION: "9.1.0.1"
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--spider", "http://localhost:9000/healthz"]
+      interval: 2s
+      timeout: 1s
+      retries: 10

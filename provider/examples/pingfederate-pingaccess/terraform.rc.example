@@ -1,0 +1,15 @@
+# Development-only Terraform CLI config for the checked-out local PingAccess provider.
+# Update this path if the repository lives elsewhere. PingFederate's provider
+# is installed normally from registry.terraform.io.
+provider_installation {
+  dev_overrides {
+    "local/pingaccess" = "C:/development/pingaccessemulator/.terraform-dev"
+  }
+  filesystem_mirror {
+    path    = "C:/development/pingaccessemulator/.terraform-dev/provider-mirror"
+    include = ["registry.terraform.io/local/pingaccess"]
+  }
+  direct {
+    exclude = ["registry.terraform.io/local/pingaccess"]
+  }
+}

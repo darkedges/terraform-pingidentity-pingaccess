@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars and adjust for the target PingAccess instance.
+pingaccess_base_url             = "https://localhost:9000"
+pingaccess_context              = "/pa-admin-api/v3"
+pingaccess_insecure_skip_verify = true
+enable_mutations                = false
+check_replica_admin_status      = false
+test_prefix                     = "pa-live-smoke"

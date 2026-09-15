@@ -1,0 +1,20 @@
+services:
+  api:
+    build:
+      context: ./backend
+    environment:
+      SERVICE_KIND: api
+      PORT: "8081"
+    ports:
+      - "8081:8081"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./backend
+    environment:
+      SERVICE_KIND: web
+      PORT: "8082"
+    ports:
+      - "8082:8082"
+    restart: unless-stopped

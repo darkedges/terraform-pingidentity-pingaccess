@@ -1,0 +1,18 @@
+/bin/
+/.terraform/
+/.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+.terraform-dev/
+/.gocache-provider/
+provider/dev.tfrc
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+
+# Disposable Go compiler caches (not required project files).
+/.gocache-demo/
+/.gocache-notify/
+/.gocache-proxy/
+/.gocache-redirect/
+/.gocache-webmgmt/

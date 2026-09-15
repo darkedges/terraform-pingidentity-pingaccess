@@ -1,0 +1,39 @@
+services:
+  pingaccess:
+    image: ${PINGACCESS_IMAGE:-pingidentity/pingaccess:edge}
+    ports:
+      - "${PINGACCESS_ADMIN_HOST_PORT:-9000}:9000"
+      - "${PINGACCESS_ENGINE_HOST_PORT:-443}:${PINGACCESS_ENGINE_CONTAINER_PORT:-3000}"
+    environment:
+      SERVER_PROFILE_URL: ${SERVER_PROFILE_URL:-https://github.com/pingidentity/pingidentity-server-profiles.git}
+      SERVER_PROFILE_PATH: ${SERVER_PROFILE_PATH:-getting-started/pingaccess}
+      PING_IDENTITY_ACCEPT_EULA: ${PING_IDENTITY_ACCEPT_EULA:-YES}
+      PING_IDENTITY_DEVOPS_USER: ${PING_IDENTITY_DEVOPS_USER:-}
+      PING_IDENTITY_DEVOPS_KEY: ${PING_IDENTITY_DEVOPS_KEY:-}
+    tmpfs:
+      - /run/secrets
+    networks:
+      - identity
+    restart: unless-stopped
+
+  pingfederate:
+    image: ${PINGFEDERATE_IMAGE:-pingidentity/pingfederate:edge}
+    ports:
+      - "${PINGFEDERATE_ADMIN_HOST_PORT:-9999}:9999"
+      - "${PINGFEDERATE_RUNTIME_HOST_PORT:-9031}:9031"
+    environment:
+      SERVER_PROFILE_URL: ${SERVER_PROFILE_URL:-https://github.com/pingidentity/pingidentity-server-profiles.git}
+      SERVER_PROFILE_PATH: ${PINGFEDERATE_SERVER_PROFILE_PATH:-getting-started/pingfederate}
+      PING_IDENTITY_ACCEPT_EULA: ${PING_IDENTITY_ACCEPT_EULA:-YES}
+      PING_IDENTITY_DEVOPS_USER: ${PING_IDENTITY_DEVOPS_USER:-}
+      PING_IDENTITY_DEVOPS_KEY: ${PING_IDENTITY_DEVOPS_KEY:-}
+    tmpfs:
+      - /run/secrets
+    networks:
+      identity:
+        aliases:
+          - ${PINGFEDERATE_RUNTIME_HOST:-pf-demo.example.test}
+    restart: unless-stopped
+
+networks:
+  identity:

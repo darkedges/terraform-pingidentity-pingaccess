@@ -1,0 +1,7 @@
+# Copy this file to a local terraform.rc and update the path if needed.
+provider_installation {
+  dev_overrides {
+    "local/pingaccess" = "C:/development/pingaccessemulator/.terraform-dev"
+  }
+  direct {}
+}
