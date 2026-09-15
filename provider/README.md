@@ -6,6 +6,17 @@ client whose request and response models are owned by each Terraform resource.
 That separation lets `api.json` evolve without allowing generated client model
 changes to silently alter Terraform state.
 
+## Schema documentation
+
+The generated [Terraform schema reference](SCHEMA.md) lists every registered
+resource and data source, including nested fields, types and schema flags.
+Regenerate it after schema changes with `make provider-docs` from the repository
+root; `make provider-docs-check` fails if it is stale. Generation requires Go,
+but no running PingAccess instance or Terraform credentials.
+
+The endpoint overview below and [API coverage audit](API_COVERAGE.md) are
+maintained separately: schema generation does not revalidate live API coverage.
+
 ## Implemented
 
 | Terraform type | PingAccess endpoint | Compatibility status |

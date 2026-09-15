@@ -7,7 +7,10 @@ backend and can still exercise the archived
 [`iwarapter/pingaccess`](https://registry.terraform.io/providers/iwarapter/pingaccess/latest/docs)
 provider.
 
-The new provider is in [`provider/`](provider/README.md). It supports the
+The new provider is in [`provider/`](provider/README.md), with a generated
+[Terraform schema reference](provider/SCHEMA.md). Use `make provider-docs` to
+regenerate it and `make provider-docs-check` to check for stale documentation.
+It supports the
 implemented PingAccess collections, singleton settings, nested application
 resources, and JSON compatibility attributes for installation-specific
 workflows using Terraform Plugin Framework. It has passed complete apply,

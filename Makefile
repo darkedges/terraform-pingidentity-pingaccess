@@ -77,6 +77,8 @@ pf-pa-init pf-pa-validate pf-pa-plan pf-pa-apply pf-pa-destroy: export TF_CLI_CO
 help:
 	@echo "Targets:"
 	@echo "  provider-build  Build the local Terraform provider binary"
+	@echo "  provider-docs   Regenerate the Terraform schema reference"
+	@echo "  provider-docs-check Check that the schema reference is current"
 	@echo "  smoke-plan      Run the read-only live-service plan"
 	@echo "  smoke-apply     Apply with mutations disabled (read-only fixture)"
 	@echo "  smoke-mutate    Create the live-service smoke-test resources"
@@ -110,6 +112,13 @@ help:
 
 provider-build:
 	$(GO) -C provider build -o "../$(PROVIDER_BINARY)" .
+
+.PHONY: provider-docs provider-docs-check
+provider-docs:
+	$(GO) -C provider run ./cmd/generate-docs
+
+provider-docs-check:
+	$(GO) -C provider run ./cmd/generate-docs -check
 
 smoke-plan: provider-build
 	$(TERRAFORM) -chdir=$(SMOKE_DIR) plan $(TF_ARGS)

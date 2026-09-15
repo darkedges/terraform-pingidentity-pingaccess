@@ -119,18 +119,23 @@ make pf-pa-apply
 ```
 
 In a browser, visit `https://pf-demo.example.test/pa-fed-demo-secure/` (replace
-the prefix if changed). Accept the local self-signed certificate prompts as
-needed. PingAccess should redirect to PingFederate's HTML Form; sign in with
+the prefix if changed). Configure the browser-trusted certificate described
+below first. PingAccess should redirect to PingFederate's HTML Form; sign in with
 `pa-demo-user` and the value supplied for `test_user_password`.
 
-The protected backend also exposes a local-only diagnostics page at
+The backend also exposes a development diagnostics page, protected via PingAccess, at
 `https://pf-demo.example.test/pa-fed-demo-secure/debug`. It displays headers
 forwarded by PingAccess and decodes JWT payloads when a JWT is present, while
-redacting raw cookies and authorization values. For a browser OIDC web session,
-PingAccess normally terminates the flow and keeps the ID token in its session;
-it does not forward the raw ID or access token to the backend. In that case the
-page reports that no JWT was forwarded and shows the available headers. Do not
-expose this endpoint outside a disposable development environment.
+redacting raw cookies and authorization values. The example attaches a JWT
+identity mapping that sends `X-PingAccess-Auth`, a PingAccess-issued JWT containing
+the subject and available `id_token`/`access_token` attributes. This is not itself
+the original PingFederate ID token. Token claims are redacted in the display;
+the reference access token is opaque, and an ID token may not be available.
+Decoding a JWT here does not verify its signature.
+
+The directly published backend port bypasses PingAccess protection. Do not
+expose this diagnostic endpoint or the backend ports outside a disposable
+development environment.
 
 To inspect the unauthenticated redirect from PowerShell:
 

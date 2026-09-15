@@ -16,3 +16,5 @@ provider/dev.tfrc
 /.gocache-proxy/
 /.gocache-redirect/
 /.gocache-webmgmt/
+provider/.gocache-provider
+
