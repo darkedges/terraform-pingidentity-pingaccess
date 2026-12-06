@@ -1,0 +1,29 @@
+# The emulator on AuthStack's Docker network, as the AI Gateway's PingAccess:
+#   docker compose -f compose.authstack.yaml up -d --build
+# Admin API at http://127.0.0.1:19100/pa-admin-api/v3 (PINGACCESS_EMULATOR_PORT / _BIND to change). The network must exist:
+# run `make stack` in pingone-authstack first.
+services:
+  pingaccess:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${PINGACCESS_EMULATOR_BIND:-127.0.0.1}:${PINGACCESS_EMULATOR_PORT:-19100}:9000"
+    environment:
+      PINGACCESS_EMULATOR_ADDR: ":9000"
+      PINGACCESS_EMULATOR_VERSION: "9.1.0.1"
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--spider", "http://localhost:9000/healthz"]
+      interval: 10s
+      timeout: 2s
+      retries: 10
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+networks:
+  default:
+    name: authstack_default
+    external: true

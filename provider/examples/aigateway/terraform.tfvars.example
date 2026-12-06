@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars. Credentials: set PINGACCESS_USERNAME and PINGACCESS_PASSWORD instead of writing them here.
+pingaccess_base_url = "http://localhost:19100"
+environment_id      = "00000000-0000-0000-0000-000000000000"
+gateway_target      = "aigateway:18087"
+virtual_host        = "aigateway-pa.authstack.darkedges.com"
+
+# Keep false for a read-only plan.
+enable_mutations = false
